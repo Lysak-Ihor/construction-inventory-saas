@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Asset (Mobile) — Equipment Platform MVP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#133155',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#001C3B',
+        'accent': '#D97706',
+        'on-accent': '#2F1500',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#6E3900',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-base': '#F8FAFC',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-body': '#334155',
+        'on-surface-muted': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased pb-24">
+  <!-- Mobile Contextual Header -->
+  <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+    <div class="flex items-center gap-gutter-sm min-w-0">
+      <a href="#" aria-label="Back to Asset Catalog" class="w-9 h-9 inline-flex items-center justify-center rounded border border-outline-variant bg-surface hover:bg-surface-subtle text-on-surface shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="min-w-0">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted truncate tabular-nums">Nordbau · Currency: EUR</p>
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface truncate">Add New Asset</h1>
+      </div>
+    </div>
+    <span class="font-label text-label-sm px-gutter-sm py-1 bg-surface-subtle text-on-surface-body border border-outline-variant rounded shrink-0">Draft</span>
+  </header>
+
+  <!-- Focused Form Body -->
+  <main class="p-gutter-md flex flex-col gap-gutter-md max-w-md mx-auto">
+    <!-- Section 1: Identity -->
+    <section class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface border-b border-outline-variant pb-gutter-xs">1. Asset Identity</h2>
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Asset Number *</span>
+          <input type="text" placeholder="e.g. EX-15" class="px-gutter-sm py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface">Asset Type *</span>
+            <a href="#" class="font-label text-label-sm text-primary hover:underline">+ Manage Types</a>
+          </div>
+          <select class="px-gutter-sm py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface focus:border-primary">
+            <option>Excavator</option>
+            <option>Crane</option>
+            <option>Loader</option>
+            <option>Compactor</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Asset Name *</span>
+          <input type="text" placeholder="e.g. Liebherr R 926 Compact Excavator" class="px-gutter-sm py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface focus:border-primary">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Make / Model</span>
+            <input type="text" placeholder="Liebherr R 926" class="px-gutter-sm py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Year / Serial</span>
+            <input type="text" placeholder="2025 · SN-994" class="px-gutter-sm py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface tabular-nums">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Acquisition Type -->
+    <section class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface border-b border-outline-variant pb-gutter-xs">2. Acquisition &amp; Ownership</h2>
+      <div class="grid grid-cols-3 gap-gutter-xs" role="radiogroup" aria-label="Acquisition type">
+        <button type="button" onclick="setAcq(&#39;purchase&#39;)" id="acq-btn-purchase" class="p-gutter-sm border border-outline-variant rounded text-left bg-surface hover:bg-surface-base">
+          <p class="font-label text-label-md text-on-surface">Purchase</p>
+          <p class="font-body text-body-sm text-on-surface-muted">Owned</p>
+        </button>
+        <button type="button" onclick="setAcq(&#39;financed&#39;)" id="acq-btn-financed" class="p-gutter-sm border border-outline-variant rounded text-left bg-surface hover:bg-surface-base">
+          <p class="font-label text-label-md text-on-surface">Financed</p>
+          <p class="font-body text-body-sm text-on-surface-muted">Loan</p>
+        </button>
+        <button type="button" onclick="setAcq(&#39;lease&#39;)" id="acq-btn-lease" class="p-gutter-sm border-2 border-primary rounded text-left bg-primary-container">
+          <p class="font-label text-label-md text-on-primary-container">Lease</p>
+          <p class="font-body text-body-sm text-on-primary-container">Buyout opt.</p>
+        </button>
+      </div>
+
+      <!-- Conditional Lease Fields -->
+      <div id="acq-fields" class="flex flex-col gap-gutter-sm pt-gutter-xs">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Monthly (EUR)</span>
+            <input type="text" value="2,450.00" class="px-gutter-sm py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Buyout (EUR)</span>
+            <input type="text" value="38,000.00" class="px-gutter-sm py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface tabular-nums">
+          </label>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Lease Term End Date</span>
+          <input type="date" value="2028-03-31" class="px-gutter-sm py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface tabular-nums">
+        </label>
+      </div>
+    </section>
+
+    <!-- Section 3: Rates (At least one required) -->
+    <section class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">3. Rental Rates (EUR)</h2>
+        <span class="font-label text-label-sm text-on-surface-muted">Min. 1 required</span>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Hourly Rate</span>
+          <input type="text" value="85.00" class="px-gutter-sm py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface tabular-nums">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Daily (24h)</span>
+          <input type="text" value="580.00" class="px-gutter-sm py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface tabular-nums">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Weekly (168h)</span>
+          <input type="text" value="2,950.00" class="px-gutter-sm py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface tabular-nums">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">28-Day (672h)</span>
+          <input type="text" value="9,600.00" class="px-gutter-sm py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface tabular-nums">
+        </label>
+      </div>
+    </section>
+
+    <!-- Section 4: Notes -->
+    <section class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">4. Operational &amp; Maintenance Notes</span>
+        <textarea rows="3" placeholder="Optional attachment specs, transport requirements, or service intervals..." class="px-gutter-sm py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface"></textarea>
+      </label>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Action Bar -->
+  <footer class="fixed bottom-0 inset-x-0 z-20 bg-surface border-t border-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm max-w-md mx-auto">
+    <button type="button" class="flex-1 px-gutter-md py-2.5 bg-surface hover:bg-surface-subtle border border-outline-variant rounded font-label text-label-lg text-on-surface">Cancel</button>
+    <button type="button" class="flex-1 px-gutter-md py-2.5 bg-primary hover:bg-primary-hover text-on-primary rounded font-label text-label-lg">Save Asset</button>
+  </footer>
+
+  <script>
+    function setAcq(type) {
+      ['purchase', 'financed', 'lease'].forEach(function (t) {
+        var btn = document.getElementById('acq-btn-' + t);
+        if (t === type) {
+          btn.className = 'p-gutter-sm border-2 border-primary rounded text-left bg-primary-container';
+        } else {
+          btn.className = 'p-gutter-sm border border-outline-variant rounded text-left bg-surface hover:bg-surface-base';
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

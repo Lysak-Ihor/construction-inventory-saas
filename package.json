@@ -1,0 +1,18 @@
+{
+  "name": "equipment-platform",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @equipment-platform/web dev",
+    "dev:api": "pnpm --filter @equipment-platform/api dev",
+    "dev:web": "pnpm --filter @equipment-platform/web dev",
+    "build": "pnpm --filter @equipment-platform/web build && pnpm --filter @equipment-platform/api build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test"
+  }
+}

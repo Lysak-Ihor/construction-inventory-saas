@@ -1,0 +1,601 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asset Detail &amp; Profitability — Equipment Platform MVP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#133155',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#001C3B',
+        'accent': '#D97706',
+        'on-accent': '#2F1500',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#6E3900',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-base': '#F8FAFC',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-body': '#334155',
+        'on-surface-muted': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar (matching Asset Catalog) -->
+    <aside class="hidden md:flex md:w-64 md:flex-col bg-surface border-r border-outline-variant shrink-0 justify-between">
+      <div>
+        <div class="p-gutter-md border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-sm mb-gutter-md">
+            <div class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">precision_manufacturing</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">EquipLedger</span>
+          </div>
+          <div class="p-gutter-sm bg-surface-subtle border border-outline-variant rounded flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Nordbau Tiefbau GmbH</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-body tabular-nums">EUR · Europe/Berlin</p>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted shrink-0" aria-hidden="true">unfold_more</span>
+          </div>
+        </div>
+        <nav aria-label="Main navigation" class="p-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="#" aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">construction</span>
+              <span>Assets</span>
+            </span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span>Availability</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pending_actions</span>
+              <span>Requests</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 bg-accent-container text-on-accent-container rounded-full font-label text-label-sm tabular-nums">4</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span>
+            <span>Reservations</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            <span>Customers &amp; Jobs</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span>Invoices</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>Users</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-lg text-on-surface truncate">Lukas Weber</p>
+          <p class="font-body text-body-sm text-on-surface-muted truncate">lukas.weber@nordbau.de</p>
+        </div>
+        <span class="font-label text-label-sm px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded-full shrink-0">Admin</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Contextual Header -->
+      <header class="bg-surface border-b border-outline-variant px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 bg-surface hover:bg-surface-subtle border border-outline-variant rounded font-label text-label-md text-on-surface">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Assets</span>
+          </a>
+          <div>
+            <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-on-surface-muted font-label text-label-sm">
+              <span>Assets</span>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-surface tabular-nums">EX-12</span>
+            </nav>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">EX-12 · CAT 320 Hydraulic Excavator</h1>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-info-container text-on-info-container rounded-full font-label text-label-sm" title="Derived from active On Site reservation RES-2041">
+                <span class="w-1.5 h-1.5 rounded-full bg-info" aria-hidden="true"></span>
+                <span>On Site (Derived)</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm bg-surface hover:bg-surface-subtle border border-outline-variant rounded font-label text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">build</span>
+            <span>Flag Maintenance</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm bg-surface hover:bg-surface-subtle border border-outline-variant rounded font-label text-label-lg text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+            <span>Edit Asset</span>
+          </button>
+          <button type="button" disabled title="Cannot delete or archive while reservation RES-2041 is On Site" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm bg-surface-subtle border border-outline-variant rounded font-label text-label-lg text-on-surface-muted opacity-60 cursor-not-allowed">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">archive</span>
+            <span>Archive</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+        <!-- Lease-End Prompt Banner (shown for leased assets near term end) -->
+        <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-warning-container border border-warning rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-on-warning-container mt-0.5" aria-hidden="true">event_upcoming</span>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-warning-container">Lease-End Decision Available (Example for Leased Fleet)</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container">Buy Out converts acquisition type to Purchase and records the buyout amount in the ledger; Archive retires the asset once active bookings return.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="px-gutter-sm py-1.5 bg-surface hover:bg-surface-subtle text-on-surface border border-outline-variant rounded font-label text-label-md">Archive Asset</button>
+            <button type="button" class="px-gutter-sm py-1.5 bg-primary hover:bg-primary-hover text-on-primary rounded font-label text-label-md">Buy Out Lease</button>
+          </div>
+        </section>
+
+        <!-- Top Grid: Overview & Specs + Rates -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <section class="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Overview &amp; Specifications</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs bg-surface-subtle border border-outline-variant rounded text-on-surface-body">Purchase</span>
+            </div>
+            <dl class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md">
+              <div>
+                <dt class="font-label text-label-md text-on-surface-muted">Asset Type</dt>
+                <dd class="font-body text-body-md text-on-surface mt-0.5">Excavator</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-md text-on-surface-muted">Make / Model</dt>
+                <dd class="font-body text-body-md text-on-surface mt-0.5">Caterpillar 320</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-md text-on-surface-muted">Year</dt>
+                <dd class="font-body text-body-md text-on-surface mt-0.5 tabular-nums">2024</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-md text-on-surface-muted">Serial Number</dt>
+                <dd class="font-body text-body-md text-on-surface mt-0.5 tabular-nums">CAT0320X88412</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-md text-on-surface-muted">Acquisition Cost</dt>
+                <dd class="font-body text-body-md text-on-surface mt-0.5 tabular-nums">€148,000.00</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-md text-on-surface-muted">Home Yard</dt>
+                <dd class="font-body text-body-md text-on-surface mt-0.5">Frankfurt South</dd>
+              </div>
+            </dl>
+            <div class="pt-gutter-sm border-t border-outline-variant">
+              <p class="font-label text-label-md text-on-surface-muted mb-1">Operational Notes</p>
+              <p class="font-body text-body-sm text-on-surface-body">Equipped with 1.2m trenching bucket and quick-coupler. Requires 500-hour hydraulic filter inspection in Jan 2027.</p>
+            </div>
+          </section>
+
+          <section class="lg:col-span-5 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Configured Rates (EUR)</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Greedy-Split Engine</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="p-gutter-sm bg-surface-base border border-outline-variant rounded">
+                <span class="font-label text-label-md text-on-surface-muted">Hourly</span>
+                <p class="font-headline text-headline-sm text-on-surface tabular-nums mt-0.5">€85.00</p>
+              </div>
+              <div class="p-gutter-sm bg-surface-base border border-outline-variant rounded">
+                <span class="font-label text-label-md text-on-surface-muted">Daily (24h)</span>
+                <p class="font-headline text-headline-sm text-on-surface tabular-nums mt-0.5">€580.00</p>
+              </div>
+              <div class="p-gutter-sm bg-surface-base border border-outline-variant rounded">
+                <span class="font-label text-label-md text-on-surface-muted">Weekly (168h)</span>
+                <p class="font-headline text-headline-sm text-on-surface tabular-nums mt-0.5">€2,950.00</p>
+              </div>
+              <div class="p-gutter-sm bg-surface-base border border-outline-variant rounded">
+                <span class="font-label text-label-md text-on-surface-muted">28-Day (672h)</span>
+                <p class="font-headline text-headline-sm text-on-surface tabular-nums mt-0.5">€9,600.00</p>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-body bg-surface-subtle p-gutter-sm rounded border border-outline-variant">
+              Rate Engine automatically selects the lowest-cost greedy split across 28-day, weekly, daily, and hourly tiers for whole-hour durations.
+            </p>
+          </section>
+        </div>
+
+        <!-- Financials Section (Admin / PM / Equipment Manager Only) -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Per-Asset Profitability &amp; Ledger</h2>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 bg-surface-subtle text-on-surface-body border border-outline-variant rounded font-label text-label-sm" title="Entries cannot be edited or deleted. Use &#39;Add Expense / Correcting Entry&#39; with a negative amount and comment to reverse an error.">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                  <span>Append-Only</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Hidden from Foremen. Use negative correcting entries to reverse errors.</p>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;ledger-modal&#39;).showModal()" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary hover:bg-primary-hover text-on-primary rounded font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>Add Expense / Correcting Entry</span>
+            </button>
+          </div>
+
+          <!-- KPI Cards: Spend, Earn (Internal vs External), Net -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-muted">Total Spend</span>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">€24,380.00</p>
+              <span class="font-body text-body-sm text-on-surface-muted">Maint. €8,420 · Parts €4,160 · Other €11,800</span>
+            </article>
+            <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-muted">Total Earn (Returned Invoices)</span>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">€42,800.00</p>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums">Internal: €28,400.00 · External: €14,400.00</span>
+            </article>
+            <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-muted">Net Profitability (Earn − Spend)</span>
+              <p class="font-headline text-headline-lg text-success tabular-nums">+€18,420.00</p>
+              <span class="font-body text-body-sm text-success">Positive margin (+43.0% of Earn)</span>
+            </article>
+          </div>
+
+          <!-- Append-Only Ledger Table -->
+          <div class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-body">Date (Berlin)</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-body">Type / Category</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-body">Source / Reference</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-body">Description / Comment</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-body text-right">Amount (EUR)</th>
+                  </tr>
+                </thead>
+                <tbody id="ledger-tbody" class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-base">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface tabular-nums">16 Dec 2026</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 bg-info-container text-on-info-container rounded-full font-label text-label-sm">Earn · External</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-md text-primary tabular-nums">INV-2026-0148</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-body">Bauer &amp; Söhne · Darmstadt Logistics Park (8 days)</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-success text-right tabular-nums">+€4,640.00</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface tabular-nums">10 Dec 2026</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 bg-surface-subtle text-on-surface-body border border-outline-variant rounded-full font-label text-label-sm">Spend · Parts</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-muted">Manual Entry</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-body">Hydraulic hose replacement kit &amp; seals</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-danger text-right tabular-nums">-€640.00</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface tabular-nums">04 Dec 2026</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 bg-warning-container text-on-warning-container rounded-full font-label text-label-sm">Earn · Internal</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-md text-primary tabular-nums">INV-2026-0141</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-body">Nordbau Civil · Frankfurt U5 Tunnel (14 days)</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-success text-right tabular-nums">+€5,900.00</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface tabular-nums">28 Nov 2026</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 bg-surface-subtle text-on-surface-body border border-outline-variant rounded-full font-label text-label-sm">Spend · Maint.</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-muted">Manual Entry</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-body">250-hour scheduled undercarriage &amp; pin inspection</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-danger text-right tabular-nums">-€1,280.00</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface tabular-nums">19 Nov 2026</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 bg-info-container text-on-info-container rounded-full font-label text-label-sm">Earn · External</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-md text-primary tabular-nums">INV-2026-0132</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-body">RheinMain Bau AG · Mainz Port Quay Wall (10 days)</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-success text-right tabular-nums">+€5,220.00</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface tabular-nums">12 Nov 2026</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 bg-surface-subtle text-on-surface-body border border-outline-variant rounded-full font-label text-label-sm">Spend · Correction</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-muted">Manual Entry</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-body">Reversal of duplicate fuel surcharge entry #409</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-success text-right tabular-nums">+€180.00</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface tabular-nums">05 Nov 2026</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 bg-warning-container text-on-warning-container rounded-full font-label text-label-sm">Earn · Internal</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-md text-primary tabular-nums">INV-2026-0124</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-body">Nordbau Civil · Offenbach Stormwater Basin (7 days)</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-success text-right tabular-nums">+€2,950.00</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface tabular-nums">29 Oct 2026</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 bg-surface-subtle text-on-surface-body border border-outline-variant rounded-full font-label text-label-sm">Spend · Parts</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-muted">Manual Entry</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-body">Bucket tooth set (5x CAT J350) &amp; locking pins</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-danger text-right tabular-nums">-€520.00</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface tabular-nums">18 Oct 2026</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 bg-warning-container text-on-warning-container rounded-full font-label text-label-sm">Earn · Internal</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-md text-primary tabular-nums">INV-2026-0115</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-body">Nordbau Tiefbau · A661 Interchange Earthworks (21 days)</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-success text-right tabular-nums">+€8,850.00</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base">
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface tabular-nums">02 Oct 2026</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 bg-surface-subtle text-on-surface-body border border-outline-variant rounded-full font-label text-label-sm">Spend · Labor</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-muted">Manual Entry</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-body">Field technician travel &amp; quick-coupler calibration</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-danger text-right tabular-nums">-€440.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Pagination Footer (10 entries per page) -->
+            <div class="border-t border-outline-variant bg-surface px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+              <p id="ledger-range-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+                Showing 1–10 of 14 entries · 10 per page
+              </p>
+              <nav aria-label="Ledger pagination" class="flex items-center gap-gutter-xs">
+                <button id="ledger-prev-btn" type="button" onclick="goToLedgerPage(currentLedgerPage - 1)" disabled class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 bg-surface border border-outline-variant rounded font-label text-label-md text-on-surface-muted opacity-50 cursor-not-allowed">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+                  <span>Previous</span>
+                </button>
+                <div id="ledger-page-buttons" class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="goToLedgerPage(1)" aria-current="page" class="min-w-[32px] px-gutter-sm py-1.5 bg-primary text-on-primary border border-primary rounded font-label text-label-md tabular-nums">1</button>
+                  <button type="button" onclick="goToLedgerPage(2)" class="min-w-[32px] px-gutter-sm py-1.5 bg-surface hover:bg-surface-subtle text-on-surface border border-outline-variant rounded font-label text-label-md tabular-nums">2</button>
+                </div>
+                <button id="ledger-next-btn" type="button" onclick="goToLedgerPage(currentLedgerPage + 1)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 bg-surface hover:bg-surface-subtle border border-outline-variant rounded font-label text-label-md text-on-surface">
+                  <span>Next</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                </button>
+              </nav>
+            </div>
+          </div>
+        </section>
+
+        <!-- Upcoming Reservations (Read-Only List) -->
+        <section class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Upcoming &amp; Active Reservations</h2>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 bg-surface-subtle text-on-surface-body border border-outline-variant rounded font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+              <span>Non-Editable</span>
+            </span>
+          </div>
+          <div class="divide-y divide-outline-variant border border-outline-variant rounded">
+            <div class="p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-lg text-primary tabular-nums">RES-2041</span>
+                <span class="font-body text-body-sm text-on-surface-body ml-gutter-sm">Nordbau Civil Division · A3 Highway Widening</span>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums">18 Dec 07:00 – 24 Dec 18:00</span>
+                <span class="px-gutter-sm py-0.5 bg-info-container text-on-info-container rounded-full font-label text-label-sm">On Site</span>
+              </div>
+            </div>
+            <div class="p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-lg text-primary tabular-nums">RES-2052</span>
+                <span class="font-body text-body-sm text-on-surface-body ml-gutter-sm">Bauer &amp; Söhne Tiefbau · Wiesbaden Ring Road</span>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums">06 Jan 08:00 – 13 Jan 17:00</span>
+                <span class="px-gutter-sm py-0.5 bg-warning-container text-on-warning-container rounded-full font-label text-label-sm">Reserved</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Post Correcting / Expense Entry Modal -->
+  <dialog id="ledger-modal" role="dialog" aria-labelledby="ledger-modal-title" class="bg-surface border border-outline-variant rounded-lg p-gutter-lg max-w-md w-full text-on-surface">
+    <header class="flex items-center justify-between mb-gutter-md">
+      <h2 id="ledger-modal-title" class="font-headline text-headline-sm text-on-surface">Post Expense / Correcting Entry</h2>
+      <button type="button" onclick="document.getElementById(&#39;ledger-modal&#39;).close()" aria-label="Close dialog" class="w-8 h-8 inline-flex items-center justify-center rounded hover:bg-surface-subtle text-on-surface-muted">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault(); document.getElementById(&#39;ledger-modal&#39;).close();">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Category</span>
+        <select class="w-full px-gutter-sm py-gutter-sm bg-surface border border-outline-variant rounded text-body-md text-on-surface">
+          <option>Maintenance</option>
+          <option>Parts</option>
+          <option>Labor</option>
+          <option>Financing / Lease</option>
+          <option>Other / Correcting Entry</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Amount (EUR)</span>
+        <input type="text" placeholder="-250.00 or 450.00" class="w-full px-gutter-sm py-gutter-sm bg-surface border border-outline-variant rounded text-body-md text-on-surface tabular-nums">
+        <span class="font-body text-body-sm text-on-surface-muted">Negative amounts allowed for correcting entries.</span>
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Comment (Required)</span>
+        <textarea rows="2" placeholder="Reason for expense or correction..." class="w-full px-gutter-sm py-gutter-sm bg-surface border border-outline-variant rounded text-body-md text-on-surface"></textarea>
+      </label>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <button type="button" onclick="document.getElementById(&#39;ledger-modal&#39;).close()" class="px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded font-label text-label-lg text-on-surface">Cancel</button>
+        <button type="submit" class="px-gutter-md py-gutter-sm bg-primary hover:bg-primary-hover text-on-primary rounded font-label text-label-lg">Post Entry</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    var LEDGER_PAGE_SIZE = 10;
+    var currentLedgerPage = 1;
+    var ledgerEntries = [
+      { date: '16 Dec 2026', badge: 'Earn · External', badgeClass: 'bg-info-container text-on-info-container', ref: 'INV-2026-0148', refClass: 'text-primary tabular-nums', desc: 'Bauer & Söhne · Darmstadt Logistics Park (8 days)', amount: '+€4,640.00', amountClass: 'text-success' },
+      { date: '10 Dec 2026', badge: 'Spend · Parts', badgeClass: 'bg-surface-subtle text-on-surface-body border border-outline-variant', ref: 'Manual Entry', refClass: 'text-on-surface-muted', desc: 'Hydraulic hose replacement kit & seals', amount: '-€640.00', amountClass: 'text-danger' },
+      { date: '04 Dec 2026', badge: 'Earn · Internal', badgeClass: 'bg-warning-container text-on-warning-container', ref: 'INV-2026-0141', refClass: 'text-primary tabular-nums', desc: 'Nordbau Civil · Frankfurt U5 Tunnel (14 days)', amount: '+€5,900.00', amountClass: 'text-success' },
+      { date: '28 Nov 2026', badge: 'Spend · Maint.', badgeClass: 'bg-surface-subtle text-on-surface-body border border-outline-variant', ref: 'Manual Entry', refClass: 'text-on-surface-muted', desc: '250-hour scheduled undercarriage & pin inspection', amount: '-€1,280.00', amountClass: 'text-danger' },
+      { date: '19 Nov 2026', badge: 'Earn · External', badgeClass: 'bg-info-container text-on-info-container', ref: 'INV-2026-0132', refClass: 'text-primary tabular-nums', desc: 'RheinMain Bau AG · Mainz Port Quay Wall (10 days)', amount: '+€5,220.00', amountClass: 'text-success' },
+      { date: '12 Nov 2026', badge: 'Spend · Correction', badgeClass: 'bg-surface-subtle text-on-surface-body border border-outline-variant', ref: 'Manual Entry', refClass: 'text-on-surface-muted', desc: 'Reversal of duplicate fuel surcharge entry #409', amount: '+€180.00', amountClass: 'text-success' },
+      { date: '05 Nov 2026', badge: 'Earn · Internal', badgeClass: 'bg-warning-container text-on-warning-container', ref: 'INV-2026-0124', refClass: 'text-primary tabular-nums', desc: 'Nordbau Civil · Offenbach Stormwater Basin (7 days)', amount: '+€2,950.00', amountClass: 'text-success' },
+      { date: '29 Oct 2026', badge: 'Spend · Parts', badgeClass: 'bg-surface-subtle text-on-surface-body border border-outline-variant', ref: 'Manual Entry', refClass: 'text-on-surface-muted', desc: 'Bucket tooth set (5x CAT J350) & locking pins', amount: '-€520.00', amountClass: 'text-danger' },
+      { date: '18 Oct 2026', badge: 'Earn · Internal', badgeClass: 'bg-warning-container text-on-warning-container', ref: 'INV-2026-0115', refClass: 'text-primary tabular-nums', desc: 'Nordbau Tiefbau · A661 Interchange Earthworks (21 days)', amount: '+€8,850.00', amountClass: 'text-success' },
+      { date: '02 Oct 2026', badge: 'Spend · Labor', badgeClass: 'bg-surface-subtle text-on-surface-body border border-outline-variant', ref: 'Manual Entry', refClass: 'text-on-surface-muted', desc: 'Field technician travel & quick-coupler calibration', amount: '-€440.00', amountClass: 'text-danger' },
+      { date: '24 Sep 2026', badge: 'Earn · External', badgeClass: 'bg-info-container text-on-info-container', ref: 'INV-2026-0102', refClass: 'text-primary tabular-nums', desc: 'Hessen Tiefbau GmbH · Hanau Rail Underpass (9 days)', amount: '+€4,540.00', amountClass: 'text-success' },
+      { date: '11 Sep 2026', badge: 'Spend · Maint.', badgeClass: 'bg-surface-subtle text-on-surface-body border border-outline-variant', ref: 'Manual Entry', refClass: 'text-on-surface-muted', desc: 'Hydraulic oil flush & primary filter replacement', amount: '-€910.00', amountClass: 'text-danger' },
+      { date: '03 Sep 2026', badge: 'Earn · Internal', badgeClass: 'bg-warning-container text-on-warning-container', ref: 'INV-2026-0094', refClass: 'text-primary tabular-nums', desc: 'Nordbau Civil · Wiesbaden Depot Expansion (12 days)', amount: '+€5,100.00', amountClass: 'text-success' },
+      { date: '19 Aug 2026', badge: 'Spend · Parts', badgeClass: 'bg-surface-subtle text-on-surface-body border border-outline-variant', ref: 'Manual Entry', refClass: 'text-on-surface-muted', desc: 'Cab wiper motor & LED worklight assembly', amount: '-€310.00', amountClass: 'text-danger' }
+    ];
+
+    function goToLedgerPage(page) {
+      var total = ledgerEntries.length;
+      var totalPages = Math.max(1, Math.ceil(total / LEDGER_PAGE_SIZE));
+      currentLedgerPage = Math.min(Math.max(1, page), totalPages);
+      var startIdx = (currentLedgerPage - 1) * LEDGER_PAGE_SIZE;
+      var endIdx = Math.min(startIdx + LEDGER_PAGE_SIZE, total);
+      var slice = ledgerEntries.slice(startIdx, endIdx);
+
+      var tbody = document.getElementById('ledger-tbody');
+      tbody.innerHTML = slice.map(function (row) {
+        return '<tr class="hover:bg-surface-base">' +
+          '<td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface tabular-nums">' + row.date + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-0.5 ' + row.badgeClass + ' rounded-full font-label text-label-sm">' + row.badge + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm font-label text-label-md ' + row.refClass + '">' + row.ref + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-body">' + row.desc + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-label text-label-lg ' + row.amountClass + ' text-right tabular-nums">' + row.amount + '</td>' +
+          '</tr>';
+      }).join('');
+
+      document.getElementById('ledger-range-label').textContent =
+        'Showing ' + (startIdx + 1) + '–' + endIdx + ' of ' + total + ' entries · ' + LEDGER_PAGE_SIZE + ' per page';
+
+      var prevBtn = document.getElementById('ledger-prev-btn');
+      var nextBtn = document.getElementById('ledger-next-btn');
+      prevBtn.disabled = currentLedgerPage === 1;
+      prevBtn.className = currentLedgerPage === 1
+        ? 'inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 bg-surface border border-outline-variant rounded font-label text-label-md text-on-surface-muted opacity-50 cursor-not-allowed'
+        : 'inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 bg-surface hover:bg-surface-subtle border border-outline-variant rounded font-label text-label-md text-on-surface';
+
+      nextBtn.disabled = currentLedgerPage === totalPages;
+      nextBtn.className = currentLedgerPage === totalPages
+        ? 'inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 bg-surface border border-outline-variant rounded font-label text-label-md text-on-surface-muted opacity-50 cursor-not-allowed'
+        : 'inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 bg-surface hover:bg-surface-subtle border border-outline-variant rounded font-label text-label-md text-on-surface';
+
+      var pageButtons = document.getElementById('ledger-page-buttons');
+      var btnsHtml = '';
+      for (var p = 1; p <= totalPages; p++) {
+        if (p === currentLedgerPage) {
+          btnsHtml += '<button type="button" onclick="goToLedgerPage(' + p + ')" aria-current="page" class="min-w-[32px] px-gutter-sm py-1.5 bg-primary text-on-primary border border-primary rounded font-label text-label-md tabular-nums">' + p + '</button>';
+        } else {
+          btnsHtml += '<button type="button" onclick="goToLedgerPage(' + p + ')" class="min-w-[32px] px-gutter-sm py-1.5 bg-surface hover:bg-surface-subtle text-on-surface border border-outline-variant rounded font-label text-label-md tabular-nums">' + p + '</button>';
+        }
+      }
+      pageButtons.innerHTML = btnsHtml;
+    }
+  </script>
+
+
+</body></html>

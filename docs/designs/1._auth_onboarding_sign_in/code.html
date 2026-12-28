@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Onboarding — Equipment Platform MVP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#133155',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#001C3B',
+        'accent': '#D97706',
+        'on-accent': '#2F1500',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#6E3900',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-base': '#F8FAFC',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-body': '#334155',
+        'on-surface-muted': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top minimal header -->
+    <header class="max-w-md w-full mx-auto pt-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">precision_manufacturing</span>
+        </div>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">EquipLedger</span>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs bg-surface-subtle text-on-surface-body border border-outline-variant rounded">EUR · Multi-Tenant</span>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="max-w-md w-full mx-auto my-gutter-xl">
+      <div class="bg-surface border border-outline-variant rounded-lg overflow-hidden">
+        <!-- Mode Switcher Tabs -->
+        <div class="grid grid-cols-2 border-b border-outline-variant bg-surface-subtle" role="tablist" aria-label="Authentication flow">
+          <button type="button" role="tab" aria-selected="true" data-tab="signin" onclick="switchAuthTab(&#39;signin&#39;)" class="auth-tab py-gutter-sm px-gutter-sm font-label text-label-md text-primary bg-surface border-b-2 border-primary">
+            <span data-design-text-token="label-md">Sign In</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="signup" onclick="switchAuthTab(&#39;signup&#39;)" class="auth-tab py-gutter-sm px-gutter-sm font-label text-label-md text-on-surface-body hover:text-on-surface">
+            <span data-design-text-token="label-md">Sign Up</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Sign In -->
+        <section id="panel-signin" class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Sign in to your workspace</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">Access your company&#39;s equipment catalog, reservations, and ledgers.</p>
+          </div>
+
+          <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault()">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Work Email</span>
+              <input type="email" value="lukas.weber@nordbau-tiefbau.de" placeholder="name@company.de" class="w-full px-gutter-sm py-gutter-sm bg-surface border border-outline-variant rounded text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</span>
+                <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Forgot password?</a>
+              </div>
+              <input type="password" value="••••••••••••" autocomplete="current-password" class="w-full px-gutter-sm py-gutter-sm bg-surface border border-outline-variant rounded text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary hover:bg-primary-hover text-on-primary rounded font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Sign In</span>
+            </button>
+          </form>
+
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between text-body-sm text-on-surface-muted">
+            <span data-design-text-token="body-sm">New to EquipLedger?</span>
+            <button type="button" onclick="switchAuthTab(&#39;signup&#39;)" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Create an account</button>
+          </div>
+        </section>
+
+        <!-- Panel 2: Sign Up -->
+        <section id="panel-signup" hidden class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Create your account</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">A default company workspace (EUR) is created for you automatically. You can rename it in Settings, create additional companies, or switch to any company you&#39;re invited to.</p>
+          </div>
+
+          <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault()">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Full Name</span>
+              <input type="text" placeholder="e.g. Lukas Weber" class="w-full px-gutter-sm py-gutter-sm bg-surface border border-outline-variant rounded text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Work Email</span>
+              <input type="email" placeholder="name@company.de" class="w-full px-gutter-sm py-gutter-sm bg-surface border border-outline-variant rounded text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</span>
+              <input type="password" placeholder="Minimum 12 characters" class="w-full px-gutter-sm py-gutter-sm bg-surface border border-outline-variant rounded text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Must include uppercase, lowercase, number, and symbol.</span>
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary hover:bg-primary-hover text-on-primary rounded font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Create Account</span>
+            </button>
+          </form>
+
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between text-body-sm text-on-surface-muted">
+            <span data-design-text-token="body-sm">Already have an account?</span>
+            <button type="button" onclick="switchAuthTab(&#39;signin&#39;)" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Sign in</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="max-w-md w-full mx-auto pb-gutter-md flex items-center justify-between text-on-surface-muted">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm">Tenant-isolated · Append-only ledger</span>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">v1.0 MVP</span>
+    </footer>
+  </div>
+
+  <script>
+    function switchAuthTab(tab) {
+      ['signin', 'signup'].forEach(function (id) {
+        var panel = document.getElementById('panel-' + id);
+        var btn = document.querySelector('[data-tab="' + id + '"]');
+        if (id === tab) {
+          panel.removeAttribute('hidden');
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'auth-tab py-gutter-sm px-gutter-sm font-label text-label-md text-primary bg-surface border-b-2 border-primary';
+        } else {
+          panel.setAttribute('hidden', '');
+          btn.setAttribute('aria-selected', 'false');
+          btn.className = 'auth-tab py-gutter-sm px-gutter-sm font-label text-label-md text-on-surface-body hover:text-on-surface';
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

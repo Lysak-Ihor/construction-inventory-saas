@@ -1,6 +1,6 @@
 # Equipment Platform — Project Overview
 
-Dec 10, 2026 (updated Dec 16, 2026) · @Ihor
+Dec 10, 2026 (updated Dec 21, 2026) · @Ihor
 
 ## Project Overview
 
@@ -36,17 +36,17 @@ Contractors treat equipment as a cost center because they cannot see what each a
 The MVP gives each asset a ledger of costs and income, fed by bookings and invoices, so Net = Earn − Spend can be shown per asset. The core loop:
 
 1. **Register the asset.** An Admin or Equipment Manager adds a single physical machine with a type, its rates (at least one of hourly, daily, weekly, 28-day) and how it was acquired (purchase, financed or lease). The acquisition creates its first expense entries.
-2. **Request it.** Any user requests one specific asset for a customer and job, for a period in whole hours. The system rejects the request if the asset is already booked or needs maintenance.
+2. **Request it.** Any user requests one specific asset for a customer and job, for a period in whole hours. If the asset is already booked or needs maintenance, the user sees why and the request is not submitted.
 3. **Approve it.** An Admin, PM or Equipment Manager approves or declines. Approval creates a reservation and fixes its price.
 4. **Use it.** The reservation moves from reserved to on site at its start time and to returned at its end time. The asset's status follows the same dates.
 5. **Invoice it.** When the reservation ends, the system issues one read-only invoice, marked internal or external, and posts the income to the asset's ledger.
-6. **Track profitability.** Spend (purchase, down payment, monthly finance or lease payments, parts, maintenance, labor, other) and Earn (internal and external income) give each asset's Net position.
+6. **Track profitability.** Spend (purchase, down payment, monthly finance or lease payments, lease buy-out, parts, maintenance, labor, other) and Earn (internal and external income, from invoices or added by hand) give each asset's Net position.
 
-Pricing splits a booking into 28-day blocks, weeks, days and hours, largest first. Each level is capped at the price of the next larger unit, so a booking never costs more than rounding it up.
+Pricing splits a booking into 28-day blocks, weeks, days and hours, largest first. At each level, the cost of the remainder is capped at the price of one more of the current unit, so a booking never costs more than rounding it up.
 
 ## Users & Roles
 
-The MVP has four roles. Roles are held per company: a user can belong to several companies, with a different role in each, and works in one company at a time. Everyone sees their whole company's data except Foremen, who see only the catalog, a read-only list of customers and jobs, and their own requests and reservations. External customers are records only and do not log in.
+The MVP has four roles. Roles are held per company: a user can belong to several companies, with a different role in each, and works in one company at a time. Everyone sees their whole company's data except Foremen, who see only the catalog, a read-only list of customers and jobs, their own requests and reservations, and an availability calendar where other bookings and pending requests show only as busy. External customers are records only and do not log in.
 
 | Action | Admin | PM | Equipment Manager | Foreman |
 | --- | --- | --- | --- | --- |
@@ -68,10 +68,10 @@ The MVP has nine modules, with Asset Investment & Profitability at the center.
 | Module | MVP capability |
 | --- | --- |
 | Asset Catalog | Single physical units with a type from a company-maintained list; add, edit, archive. Assets with history are archived, not deleted |
-| Asset Investment & Profitability | Per-asset ledger of expenses and income. Purchase (one expense), financed (down payment, amount already paid, then monthly payments until the last one) and lease (amount already paid, then monthly payments until the end date). Manual expenses by category: parts, maintenance, labor, other. Spend, Earn and Net on the asset page. At lease end, the asset is archived or bought out |
+| Asset Investment & Profitability | Per-asset ledger of expenses and income. Purchase (one expense), financed (down payment, amount already paid, then monthly payments until the last one) and lease (amount already paid, then monthly payments until the end date). Manual expenses by category (parts, maintenance, labor, other) and manual income tagged internal or external. Spend, Earn and Net on the asset page. At lease end, the asset is archived or bought out; a buy-out records its price as an expense and makes the asset a purchase |
 | Rate Engine | Per-asset hourly, daily, weekly and 28-day rates; at least one required. Greedy split with caps; price fixed when the reservation is created |
 | Customers & Jobs | Customer records flagged internal or external, each with job names |
-| Requests & Approval | One asset per request, for a customer and job. Outcomes: approved, declined, canceled, or failed if the asset is unavailable |
+| Requests & Approval | One asset per request, for a customer and job. A request for an asset that is booked or needs maintenance is not submitted. Outcomes: approved, declined, canceled, or failed if the asset is no longer available at approval or the start time passes without a decision |
 | Reservations & Availability | Created on approval; reserved → on site → returned by start and end time; whole hours, minimum 1 hour; double-booking check; cancel before start; no edits |
 | Asset Status | Available and on site (from reservation dates); needs maintenance (set by hand; blocks booking) |
 | Invoicing | One invoice per reservation, issued at its end; read-only; customer, job, asset, dates, rate breakdown, total; internal or external; single currency (EUR), no tax; "not a tax document" note on external invoices; PDF and CSV export |
@@ -91,7 +91,7 @@ Also deferred within MVP modules: kits and groups, the class/make/model hierarch
 
 ## Technology Stack
 
-The MVP stack is React with TanStack Router, a Fastify API and PostgreSQL. React was chosen because the team knows it. Fastify is as light as Express, which suits a small MVP backend, and adds request validation, TypeScript support and generated API docs as the product grows; NestJS was judged too heavy for the MVP. PostgreSQL was chosen for its built-in row-level security, and PDF generation runs inside the API to keep deployment simple. Hosting is deferred to the deployment stage of the project.
+The MVP stack is React with TanStack Router, a Fastify API and PostgreSQL. React was chosen because the team knows it. Fastify is as light as Express, which suits a small MVP backend, and adds request validation, TypeScript support and generated API docs as the product grows; NestJS was judged too heavy for the MVP. PostgreSQL was chosen for its built-in row-level security, and PDF generation runs inside the API to keep deployment simple. Hosting is on AWS, chosen over Railway because Cognito already runs there, so one provider and one Terraform estate cover everything.
 
 | Layer | MVP | Production (after go-live decision) | Status |
 | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ The MVP stack is React with TanStack Router, a Fastify API and PostgreSQL. React
 | Tenant isolation | Row-level security policies on the company ID of every company-owned table. The API sets the user's company for each request and connects with a database role that cannot bypass the policies | Same | Decided |
 | Identity | AWS Cognito user pool, EU region | Same | Decided |
 | Authorization | Companies, users and roles in the platform's own database | Same | Decided |
-| Hosting | One small server in an EU region, no uptime guarantee; Railway is the leading option | Scale and uptime targets to be set before go-live | Deferred to the deployment stage |
+| Hosting | AWS `eu-central-1`, provisioned with Terraform: one ECS Fargate task behind an ALB and CloudFront (HTTPS), RDS PostgreSQL single-AZ; no uptime guarantee (see `docs/infrastructure.md`) | Scale and uptime targets to be set before go-live | Decided |
 | Documents | PDF invoices generated in the API with @react-pdf/renderer (no separate rendering service); CSV export | ERP export (excluded from MVP) | Decided |
 
 ## High-Level Architecture
@@ -161,5 +161,5 @@ These decisions shape the data model and are costly to reverse.
 
 - **Spend vs Earn reporting:** covered by the per-asset financial breakdown on each asset page. No cross-asset dashboard in the MVP.
 - **Success criteria and demo date:** none set. The MVP is a conversation starter with the client, not a release with measurable targets.
-- **Hosting provider:** decided later; not needed for development to start.
+- **Hosting provider:** AWS in `eu-central-1`, decided 21 Dec 2026 (task-01).
 - **Telematics, ERP, retention and GDPR process:** parked until there is a conversation with an actual client.

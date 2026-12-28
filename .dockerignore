@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/.vite
+.git
+.env
+.env.*
+docs
+infrastructure
+scripts
+Dockerfile
+.dockerignore

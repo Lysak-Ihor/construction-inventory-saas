@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Availability Calendar (Mobile) — Equipment Platform MVP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#133155',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#001C3B',
+        'accent': '#D97706',
+        'on-accent': '#2F1500',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#6E3900',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-base': '#F8FAFC',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-body': '#334155',
+        'on-surface-muted': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased pb-20">
+  <!-- Mobile Top Header -->
+  <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+    <div class="flex items-center gap-gutter-sm min-w-0">
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).toggleAttribute(&#39;hidden&#39;)" aria-label="Open navigation menu" class="w-9 h-9 inline-flex items-center justify-center rounded border border-outline-variant bg-surface hover:bg-surface-subtle text-on-surface shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+      <div class="min-w-0">
+        <p class="font-label text-label-sm text-on-surface-muted truncate tabular-nums">Nordbau · Europe/Berlin</p>
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface truncate">Availability</h1>
+      </div>
+    </div>
+    <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 bg-primary hover:bg-primary-hover text-on-primary rounded font-label text-label-md shrink-0">
+      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+      <span>Request</span>
+    </button>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav-drawer" hidden class="bg-surface border-b border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+    <div class="p-gutter-sm bg-surface-subtle border border-outline-variant rounded flex items-center justify-between gap-gutter-sm">
+      <div class="min-w-0">
+        <p class="font-label text-label-lg text-on-surface truncate">Nordbau Tiefbau GmbH</p>
+        <p class="font-label text-label-sm text-on-surface-body tabular-nums">EUR · Europe/Berlin · Admin</p>
+      </div>
+      <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">unfold_more</span>
+    </div>
+    <nav aria-label="Mobile navigation" class="grid grid-cols-2 gap-gutter-xs">
+      <a href="#" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">construction</span>
+        <span>Assets</span>
+      </a>
+      <a href="#" aria-current="page" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+        <span>Availability</span>
+      </a>
+      <a href="#" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-md">
+        <span class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pending_actions</span>
+          <span>Requests</span>
+        </span>
+        <span class="px-1.5 py-0.5 bg-accent-container text-on-accent-container rounded-full font-label text-label-sm tabular-nums">4</span>
+      </a>
+      <a href="#" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span>
+        <span>Reservations</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Mobile Main Content -->
+  <main class="p-gutter-md flex flex-col gap-gutter-md max-w-md mx-auto">
+    <!-- Week Stepper & Foreman Toggle -->
+    <section class="bg-surface border border-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-xs">
+        <div class="inline-flex rounded border border-outline-variant overflow-hidden">
+          <button type="button" class="px-gutter-sm py-1 bg-surface text-on-surface-body font-label text-label-sm">Day</button>
+          <button type="button" class="px-gutter-sm py-1 bg-primary text-on-primary font-label text-label-sm tabular-nums">21–27 Dec</button>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" aria-label="Previous week" class="w-8 h-8 inline-flex items-center justify-center bg-surface border border-outline-variant rounded text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button type="button" class="px-gutter-sm py-1 bg-surface border border-outline-variant rounded font-label text-label-sm text-on-surface">Today</button>
+          <button type="button" aria-label="Next week" class="w-8 h-8 inline-flex items-center justify-center bg-surface border border-outline-variant rounded text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <label class="flex items-center gap-gutter-xs px-gutter-sm py-1.5 bg-surface-subtle border border-outline-variant rounded cursor-pointer">
+        <input type="checkbox" onchange="toggleForeman(this.checked)" class="rounded border-outline text-primary focus:ring-primary">
+        <span class="font-label text-label-sm text-on-surface-body">Preview Foreman View (Masks others as &#34;Busy&#34;)</span>
+      </label>
+
+      <!-- Compact Legend -->
+      <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm pt-1">
+        <span class="inline-flex items-center gap-1 text-on-info-container"><span class="w-2 h-2 rounded-sm bg-info"></span>On Site</span>
+        <span class="inline-flex items-center gap-1 text-on-warning-container"><span class="w-2 h-2 rounded-sm bg-warning"></span>Reserved / Pending</span>
+        <span class="inline-flex items-center gap-1 text-on-danger-container"><span class="w-2 h-2 rounded-sm bg-danger"></span>Maint.</span>
+      </div>
+    </section>
+
+    <!-- Stacked Mobile Timeline Cards -->
+    <section class="flex flex-col gap-gutter-sm">
+      <!-- EX-12 -->
+      <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="font-label text-label-lg text-primary tabular-nums">EX-12</span>
+            <span class="font-body text-body-sm text-on-surface-muted ml-1">CAT 320 Excavator</span>
+          </div>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums">1 day free (Fri)</span>
+        </div>
+        <!-- 7-Day Visual Strip -->
+        <div class="grid grid-cols-7 gap-1 text-center font-label text-[11px] tabular-nums">
+          <div class="py-1 rounded bg-info-container text-on-info-container border border-info">M 21</div>
+          <div class="py-1 rounded bg-info-container text-on-info-container border border-info">T 22</div>
+          <div class="py-1 rounded bg-info-container text-on-info-container border border-info">W 23</div>
+          <div class="py-1 rounded bg-info-container text-on-info-container border border-info">T 24</div>
+          <div class="py-1 rounded bg-surface-base text-on-surface-muted border border-outline-variant">F 25</div>
+          <div class="py-1 rounded bg-warning-container text-on-warning-container border border-warning">S 26</div>
+          <div class="py-1 rounded bg-warning-container text-on-warning-container border border-warning">S 27</div>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="booking-detail bg-info-container border border-info text-on-info-container rounded px-gutter-sm py-1 font-label text-label-sm">
+            Mon–Thu · RES-2041 · On Site · A3 Highway (Own)
+          </div>
+          <div hidden class="booking-foreman bg-info-container border border-info text-on-info-container rounded px-gutter-sm py-1 font-label text-label-sm">
+            Mon–Thu · RES-2041 · On Site · A3 Highway (Your Booking)
+          </div>
+          <div class="booking-detail bg-warning-container border border-warning text-on-warning-container rounded px-gutter-sm py-1 font-label text-label-sm">
+            Sat–Sun · REQ-812 · Pending · Bauer &amp; Söhne
+          </div>
+          <div hidden class="booking-foreman bg-surface-subtle border border-outline text-on-surface-body rounded px-gutter-sm py-1 font-label text-label-sm">
+            Sat–Sun · Busy
+          </div>
+        </div>
+      </article>
+
+      <!-- EX-08 -->
+      <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="font-label text-label-lg text-primary tabular-nums">EX-08</span>
+            <span class="font-body text-body-sm text-on-surface-muted ml-1">Volvo EC140E Crawler</span>
+          </div>
+          <span class="font-label text-label-sm text-success tabular-nums">4 days free</span>
+        </div>
+        <div class="grid grid-cols-7 gap-1 text-center font-label text-[11px] tabular-nums">
+          <div class="py-1 rounded bg-surface-base text-on-surface-muted border border-outline-variant">M 21</div>
+          <div class="py-1 rounded bg-warning-container text-on-warning-container border border-warning">T 22</div>
+          <div class="py-1 rounded bg-warning-container text-on-warning-container border border-warning">W 23</div>
+          <div class="py-1 rounded bg-warning-container text-on-warning-container border border-warning">T 24</div>
+          <div class="py-1 rounded bg-surface-base text-on-surface-muted border border-outline-variant">F 25</div>
+          <div class="py-1 rounded bg-surface-base text-on-surface-muted border border-outline-variant">S 26</div>
+          <div class="py-1 rounded bg-surface-base text-on-surface-muted border border-outline-variant">S 27</div>
+        </div>
+        <div class="booking-detail bg-warning-container border border-warning text-on-warning-container rounded px-gutter-sm py-1 font-label text-label-sm">
+          Tue–Thu · RES-2046 · Reserved · Frankfurt U5
+        </div>
+        <div hidden class="booking-foreman bg-surface-subtle border border-outline text-on-surface-body rounded px-gutter-sm py-1 font-label text-label-sm">
+          Tue–Thu · Busy
+        </div>
+      </article>
+
+      <!-- CR-04 -->
+      <article class="bg-surface border border-danger rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="font-label text-label-lg text-primary tabular-nums">CR-04</span>
+            <span class="font-body text-body-sm text-on-surface-muted ml-1">Liebherr LTM 1050 Crane</span>
+          </div>
+          <span class="px-gutter-xs py-0.5 bg-danger-container text-on-danger-container rounded font-label text-label-sm">Blocked</span>
+        </div>
+        <div class="bg-danger-container border border-danger text-on-danger-container rounded px-gutter-sm py-1.5 font-body text-body-sm">
+          Needs Maintenance — Hydraulic pressure sensor fault. Conflict: RES-2044 (22–26 Dec).
+        </div>
+      </article>
+
+      <!-- LD-03 -->
+      <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="font-label text-label-lg text-primary tabular-nums">LD-03</span>
+            <span class="font-body text-body-sm text-on-surface-muted ml-1">Wacker Neuson WL32</span>
+          </div>
+          <span class="px-gutter-xs py-0.5 bg-success-container text-on-success-container rounded font-label text-label-sm">All Week Free</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-muted">Available 07:00–18:00 Berlin all week.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- Sticky Mobile Bottom Tab Bar -->
+  <nav aria-label="Primary mobile tabs" class="fixed bottom-0 inset-x-0 z-20 bg-surface border-t border-outline-variant px-gutter-sm py-1.5 grid grid-cols-4 gap-1">
+    <a href="#" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-body hover:text-on-surface font-label text-label-sm">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">construction</span>
+      <span>Assets</span>
+    </a>
+    <a href="#" aria-current="page" class="flex flex-col items-center justify-center py-1 rounded text-primary font-label text-label-sm">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+      <span>Calendar</span>
+    </a>
+    <a href="#" class="relative flex flex-col items-center justify-center py-1 rounded text-on-surface-body hover:text-on-surface font-label text-label-sm">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pending_actions</span>
+      <span>Requests</span>
+      <span class="absolute top-0.5 right-4 px-1 bg-accent-container text-on-accent-container rounded-full font-label text-[10px] leading-tight tabular-nums">4</span>
+    </a>
+    <a href="#" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-body hover:text-on-surface font-label text-label-sm">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+      <span>Invoices</span>
+    </a>
+  </nav>
+
+  <script>
+    function toggleForeman(isForeman) {
+      document.querySelectorAll('.booking-detail').forEach(function (el) {
+        if (isForeman) el.setAttribute('hidden', '');
+        else el.removeAttribute('hidden');
+      });
+      document.querySelectorAll('.booking-foreman').forEach(function (el) {
+        if (isForeman) el.removeAttribute('hidden');
+        else el.setAttribute('hidden', '');
+      });
+    }
+  </script>
+
+
+</body></html>

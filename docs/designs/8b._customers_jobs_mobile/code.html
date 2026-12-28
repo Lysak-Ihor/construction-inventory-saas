@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers &amp; Jobs (Mobile) — Equipment Platform MVP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#133155',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#001C3B',
+        'accent': '#D97706',
+        'on-accent': '#2F1500',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#6E3900',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-base': '#F8FAFC',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-body': '#334155',
+        'on-surface-muted': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased pb-20">
+  <!-- Mobile Top Header -->
+  <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+    <div class="flex items-center gap-gutter-sm min-w-0">
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).toggleAttribute(&#39;hidden&#39;)" aria-label="Open navigation menu" class="w-9 h-9 inline-flex items-center justify-center rounded border border-outline-variant bg-surface hover:bg-surface-subtle text-on-surface shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+      <div class="min-w-0">
+        <p class="font-label text-label-sm text-on-surface-muted truncate tabular-nums">Nordbau · EUR · Europe/Berlin</p>
+        <h1 class="font-headline text-headline-sm text-on-surface truncate">Customers &amp; Jobs</h1>
+      </div>
+    </div>
+    <button type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 bg-primary text-on-primary rounded font-label text-label-sm shrink-0">
+      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+      <span>Customer</span>
+    </button>
+  </header>
+
+  <main class="p-gutter-md flex flex-col gap-gutter-md max-w-md mx-auto">
+    <!-- Customer 1: Internal -->
+    <section class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+      <div class="p-gutter-md bg-surface-subtle border-b border-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-md text-on-surface">Nordbau Civil Division</h2>
+            <div class="flex items-center gap-1.5 mt-1">
+              <span class="px-1.5 py-0.5 bg-warning-container text-on-warning-container rounded-full font-label text-[11px] inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock</span>
+                <span>Internal</span>
+              </span>
+              <span class="px-1.5 py-0.5 bg-success-container text-on-success-container rounded-full font-label text-[11px]">Active</span>
+            </div>
+          </div>
+          <button type="button" class="px-gutter-sm py-1 bg-surface border border-outline-variant rounded font-label text-label-sm text-on-surface shrink-0">+ Job</button>
+        </div>
+      </div>
+      <div class="divide-y divide-outline-variant">
+        <div class="p-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-body text-body-sm text-on-surface font-medium">A3 Highway Widening</p>
+            <p class="font-body text-[12px] text-on-surface-muted tabular-nums">1 On Site (RES-2041)</p>
+          </div>
+          <span class="px-1.5 py-0.5 bg-success-container text-on-success-container rounded-full font-label text-[11px] shrink-0">Active</span>
+        </div>
+        <div class="p-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-body text-body-sm text-on-surface font-medium">Frankfurt U5 Tunnel</p>
+            <p class="font-body text-[12px] text-on-surface-muted tabular-nums">1 Reserved (RES-2046)</p>
+          </div>
+          <span class="px-1.5 py-0.5 bg-success-container text-on-success-container rounded-full font-label text-[11px] shrink-0">Active</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer 2: External -->
+    <section class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+      <div class="p-gutter-md bg-surface-subtle border-b border-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-md text-on-surface">Bauer &amp; Söhne Tiefbau</h2>
+            <div class="flex items-center gap-1.5 mt-1">
+              <span class="px-1.5 py-0.5 bg-info-container text-on-info-container rounded-full font-label text-[11px] inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock</span>
+                <span>External</span>
+              </span>
+              <span class="px-1.5 py-0.5 bg-success-container text-on-success-container rounded-full font-label text-[11px]">Active</span>
+            </div>
+          </div>
+          <button type="button" class="px-gutter-sm py-1 bg-surface border border-outline-variant rounded font-label text-label-sm text-on-surface shrink-0">+ Job</button>
+        </div>
+      </div>
+      <div class="divide-y divide-outline-variant">
+        <div class="p-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-body text-body-sm text-on-surface font-medium">Darmstadt Logistics Park</p>
+            <p class="font-body text-[12px] text-on-surface-muted tabular-nums">1 Reserved (RES-2048)</p>
+          </div>
+          <span class="px-1.5 py-0.5 bg-success-container text-on-success-container rounded-full font-label text-[11px] shrink-0">Active</span>
+        </div>
+        <div class="p-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-body text-body-sm text-on-surface font-medium">Wiesbaden Ring Road</p>
+            <p class="font-body text-[12px] text-on-surface-muted tabular-nums">1 Pending (REQ-812)</p>
+          </div>
+          <span class="px-1.5 py-0.5 bg-success-container text-on-success-container rounded-full font-label text-[11px] shrink-0">Active</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Mobile Bottom Tab Bar -->
+  <nav aria-label="Primary mobile tabs" class="fixed bottom-0 inset-x-0 z-20 bg-surface border-t border-outline-variant px-gutter-sm py-1.5 grid grid-cols-4 gap-1">
+    <a href="#" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-body font-label text-label-sm">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">construction</span>
+      <span>Assets</span>
+    </a>
+    <a href="#" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-body font-label text-label-sm">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+      <span>Calendar</span>
+    </a>
+    <a href="#" class="relative flex flex-col items-center justify-center py-1 rounded text-on-surface-body font-label text-label-sm">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pending_actions</span>
+      <span>Requests</span>
+      <span class="absolute top-0.5 right-4 px-1 bg-accent-container text-on-accent-container rounded-full font-label text-[10px] leading-tight tabular-nums">4</span>
+    </a>
+    <a href="#" aria-current="page" class="flex flex-col items-center justify-center py-1 rounded text-primary font-label text-label-sm">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">domain</span>
+      <span>Customers</span>
+    </a>
+  </nav>
+
+
+</body></html>

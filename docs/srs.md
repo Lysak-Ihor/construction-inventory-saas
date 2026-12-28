@@ -1,6 +1,6 @@
 # Equipment Platform MVP — Software Requirements Specification
 
-Dec 11, 2026 · @Ihor
+Dec 11, 2026 (updated Dec 21, 2026) · @Ihor
 
 ## 1. Introduction
 
@@ -46,14 +46,14 @@ Everything else in the RFP is out of scope (section 7).
 
 ### 1.4 Source documents
 
-- Equipment Platform — Project Overview, 10 Dec 2026.
+- Equipment Platform — Project Overview, 10 Dec 2026 (updated 21 Dec 2026).
 - Construction tech startup RFP, and the client's answers and follow-up decisions of 10 Dec 2026, as summarized in the overview.
 
 Design decisions D1–D13 from the overview are binding; Appendix C maps each to the requirements that carry it.
 
 ### 1.5 Conventions
 
-Requirements have an ID `<MODULE>-<NN>` and a priority: **Must** (needed for the demo) or **Should** (planned, can slip by agreement). Points the overview leaves open are marked and repeated in Appendix D.
+Requirements have an ID `<MODULE>-<NN>` and a priority: **Must** (needed for the demo) or **Should** (planned, can slip by agreement). Where this SRS and the overview differ, this SRS takes precedence.
 
 ## 2. Overall description
 
@@ -64,7 +64,7 @@ The MVP is a new, standalone, responsive web app on one small server in an EU re
 ### 2.2 Core loop
 
 1. **Register the asset.** An Admin or Equipment Manager adds one physical machine with a type, at least one rate and its acquisition (purchase, financed or lease). The acquisition creates its first expense entries.
-2. **Request it.** Any user requests one specific asset for a customer and job, for a period in whole hours. The request fails if the asset is already booked or needs maintenance.
+2. **Request it.** Any user requests one specific asset for a customer and job, for a period in whole hours. If the asset is already booked or needs maintenance, the user sees why and the request is not submitted.
 3. **Approve it.** An Admin, PM or Equipment Manager approves or declines. Approval creates a reservation and fixes its price.
 4. **Use it.** The reservation moves from reserved to on site at its start time, and to returned at its end time. The asset's status follows.
 5. **Invoice it.** At the end time the system issues one read-only invoice, marked internal or external, and posts the income to the asset's ledger.
@@ -97,7 +97,7 @@ Approvals have no value thresholds. Any signed-in user can create a company and 
 | Identity | AWS Cognito user pool in an EU region, behind one identity adapter |
 | Authorization | Companies, users and roles in the platform's own database |
 | Documents | PDF invoices generated in the API with @react-pdf/renderer; CSV export |
-| Hosting | One small EU server, no uptime guarantee; Railway is the leading option; final choice at the deployment stage |
+| Hosting | AWS `eu-central-1`, provisioned with Terraform: one ECS Fargate task (the "one small server") behind an ALB and CloudFront for HTTPS, RDS PostgreSQL single-AZ; no uptime guarantee |
 
 ### 2.5 Design constraints
 
@@ -132,7 +132,7 @@ Each asset is one physical machine, typed from the company's list, and is archiv
 | AC-06 | An asset with any such history shall be archived, not deleted (D12). Archived assets cannot be requested and are hidden from default lists, but stay linked to their invoices and ledger entries and visible in them. | Must |
 | AC-07 | An asset with a reservation in reserved or on site state cannot be archived. | Must |
 | AC-08 | The catalog shall list assets with search by name and number, and filters by type and status. All roles, Foreman included, can browse it. | Must |
-| AC-09 | The asset page shall show details, rates, current status, upcoming reservations and, for Admin, PM and Equipment Manager, the financial breakdown (AIP-08). Foremen shall not see rates or prices. | Must |
+| AC-09 | The asset page shall show details, rates, current status, upcoming reservations and, for Admin, PM and Equipment Manager, the financial breakdown (AIP-10). Foremen shall not see rates or prices. | Must |
 
 ### 3.2 Asset Investment & Profitability (AIP)
 
@@ -146,8 +146,8 @@ Every asset has an append-only ledger; Spend is the sum of expenses, Earn the su
 | AIP-04 | Lease: the system shall record the amount already paid as an expense, then post the monthly payment as an expense each month until the lease end date. | Must |
 | AIP-05 | Scheduled monthly payments shall be posted on their due dates, not created in advance. A daily job posts them; missed days are caught up. | Must |
 | AIP-06 | At lease end the system shall prompt Admin and Equipment Manager to archive the asset or buy it out. A buy-out records the buy-out price as an expense and changes the acquisition type to purchase. | Must |
-| AIP-07 | Admin and Equipment Manager shall add manual expenses in the categories parts, maintenance, labor and other. | Must |
-| AIP-08 | Income shall be posted only by invoice issue (INV-06), tagged internal or external (D4). | Must |
+| AIP-07 | Admin and Equipment Manager shall add manual entries: expenses in the categories parts, maintenance, labor and other, and income tagged internal or external. | Must |
+| AIP-08 | Income from bookings shall be posted by invoice issue (INV-06), tagged internal or external (D4). Other income, such as a correcting entry, is added by hand (AIP-07). | Must |
 | AIP-09 | Ledger entries shall never be edited or deleted. To fix a mistake, Admin or Equipment Manager adds a new manual entry that offsets it, usually with a comment such as "fixing wrong entry". Entries are not linked to each other. Manual entries may have a negative amount for this. | Must |
 | AIP-10 | The asset page shall show Spend, Earn (split internal and external) and Net, a breakdown by category, and the ledger entries newest first. Visible to Admin, PM and Equipment Manager. | Must |
 | AIP-11 | There is no cross-asset Spend vs Earn dashboard in the MVP. | — |
@@ -187,14 +187,14 @@ A request is for one specific asset, customer, job and whole-hour period, and en
 | ID | Requirement | Priority |
 | --- | --- | --- |
 | RA-01 | Any user shall create a request with one asset, one active customer, one active job of that customer, a start and an end. | Must |
-| RA-02 | Start and end shall fall on whole hours, the period shall be at least 1 hour, and the start shall not be in the past. on the past-start rule. | Must |
+| RA-02 | Start and end shall fall on whole hours, the period shall be at least 1 hour, and the start shall not be in the past. | Must |
 | RA-03 | Archived assets shall not appear in the request form's asset picker, and the API shall reject a request for one. On submit the system shall check the chosen asset: if it needs maintenance or overlaps a reservation in reserved or on site state, the user sees the reason and the request is not submitted. | Must |
 | RA-04 | A submitted request shall be pending. Pending requests for the same asset may overlap each other. | Must |
 | RA-05 | Admin, PM and Equipment Manager shall see a queue of pending requests, soonest start first, with the price preview. | Must |
 | RA-06 | Any Admin, PM or Equipment Manager shall approve or decline any pending request, their own included, with no value thresholds. A decline takes an optional reason. | Must |
 | RA-07 | Approval shall re-check availability and create the reservation in one database transaction. If the asset is no longer available, the request becomes failed with the reason, and no reservation is created. | Must |
 | RA-08 | The requester, or an Admin, PM or Equipment Manager, shall cancel a pending request; it becomes canceled. | Must |
-| RA-09 | A pending request whose start time passes without a decision shall become failed.&#32; | Should |
+| RA-09 | A pending request whose start time passes without a decision shall become failed. | Should |
 | RA-10 | Request statuses are pending, approved, declined, canceled and failed. Only pending can change. | Must |
 | RA-11 | Foremen see only their own requests; other roles see all requests. | Must |
 | RA-12 | Requests for several assets at once are not supported. | — |
@@ -207,7 +207,7 @@ Approval creates a reservation that moves reserved → on site → returned on i
 | --- | --- | --- |
 | RV-01 | Approval shall create one reservation copying asset, customer, job, start, end and the fixed price and breakdown. | Must |
 | RV-02 | Reservation states are reserved, on site, returned and canceled. | Must |
-| RV-03 | The system shall move a reservation to on site at its start time and to returned at its end time, with no user action. within 1 minute. | Must |
+| RV-03 | The system shall move a reservation to on site at its start time and to returned at its end time, within 1 minute and with no user action. | Must |
 | RV-04 | Two reservations in reserved or on site state shall never overlap for the same asset. The database shall enforce this (an exclusion constraint on asset and time range), so it holds under concurrent approvals. | Must |
 | RV-05 | Periods are half-open: a reservation ending at 10:00 does not conflict with one starting at 10:00. | Must |
 | RV-06 | Admin, PM and Equipment Manager shall cancel a reservation while it is reserved. Canceled reservations produce no invoice or income. | Must |
@@ -280,7 +280,7 @@ Every company-owned table carries `company_id` under RLS. Times are `timestamptz
 | Acquisition | asset\_id, type, purchase price and date, or down payment, amount already paid, monthly payment, first and last payment dates, or lease end date | Drives AIP-02 to AIP-05 |
 | LedgerEntry | id, asset\_id, date, kind, category, amount\_cents, comment, source, invoice\_id, created\_by | Insert only; Earn entries tagged internal or external |
 | Customer | id, name, kind (internal or external), contact, active | Kind fixed once used |
-| Job | id, customer\_id, name, active | id unique per customer |
+| Job | id, customer\_id, name, active | Name unique per customer |
 | Request | id, asset\_id, customer\_id, job\_id, requested\_by, start\_at, end\_at, status, reason, decided\_by, decided\_at | Only pending changes |
 | Reservation | id, request\_id, asset\_id, customer\_id, job\_id, start\_at, end\_at, state, price\_cents, breakdown | Exclusion constraint on asset and range for reserved and on site; never edited |
 | Invoice | id, reservation\_id, number, issued\_at, kind, stored customer, job and asset names, lines, total\_cents, tax\_note | Unique on reservation; insert only |
@@ -391,7 +391,7 @@ Once a reservation is on site, it can't be canceled or changed; it runs to its e
 | D1 | Append-only ledger; Net = Earn − Spend | AIP-01, AIP-10 |
 | D2 | No edits to ledger or invoices; corrections are new entries with a comment | AIP-09, INV-05, NFR-03 |
 | D3 | No depreciation; purchase is one expense | AIP-02 |
-| D4 | Income at reservation end, tagged internal or external | AIP-08, INV-06 |
+| D4 | Income at reservation end, tagged internal or external | AIP-07, AIP-08, INV-06 |
 | D5 | Request and reservation are separate | RA-07, RA-10, RV-01 |
 | D6 | One specific asset per request | RA-01, RA-12 |
 | D7 | Price fixed at reservation; no changes | RE-06, RV-07 |

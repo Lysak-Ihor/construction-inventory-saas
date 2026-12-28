@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservations — Equipment Platform MVP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#133155',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#001C3B',
+        'accent': '#D97706',
+        'on-accent': '#2F1500',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#6E3900',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-base': '#F8FAFC',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-body': '#334155',
+        'on-surface-muted': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside class="hidden md:flex md:w-64 md:flex-col bg-surface border-r border-outline-variant shrink-0 justify-between">
+      <div>
+        <div class="p-gutter-md border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-sm mb-gutter-md">
+            <div class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">precision_manufacturing</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface">EquipLedger</span>
+          </div>
+          <div class="p-gutter-sm bg-surface-subtle border border-outline-variant rounded flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <p class="font-label text-label-lg text-on-surface truncate">Nordbau Tiefbau GmbH</p>
+              <p class="font-label text-label-sm text-on-surface-body tabular-nums">EUR · Europe/Berlin</p>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted shrink-0" aria-hidden="true">unfold_more</span>
+          </div>
+        </div>
+        <nav aria-label="Main navigation" class="p-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">construction</span>
+            <span>Assets</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span>Availability</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pending_actions</span>
+              <span>Requests</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 bg-accent-container text-on-accent-container rounded-full font-label text-label-sm tabular-nums">4</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span>
+            <span>Reservations</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            <span>Customers &amp; Jobs</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span>Invoices</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded hover:bg-surface-subtle text-on-surface-body font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>Users</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-lg text-on-surface truncate">Lukas Weber</p>
+          <p class="font-body text-body-sm text-on-surface-muted truncate">lukas.weber@nordbau.de</p>
+        </div>
+        <span class="font-label text-label-sm px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded-full shrink-0">Admin</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-outline-variant px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-on-surface-muted font-label text-label-sm">
+            <span>Nordbau Tiefbau GmbH</span>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface">Reservations</span>
+          </nav>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Reservations</h1>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden lg:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-subtle border border-outline-variant rounded font-label text-label-sm text-on-surface-body">
+            <span class="material-symbols-outlined text-[14px] text-on-surface-muted" aria-hidden="true">schedule</span>
+            <span>Times shown in Europe/Berlin · Currency: EUR</span>
+          </span>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 bg-primary hover:bg-primary-hover text-on-primary rounded font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span>Create New Request</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg max-w-7xl w-full mx-auto">
+        <!-- Left: Reservations Table (7 cols) -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-sm flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" class="px-gutter-sm py-1 bg-primary-container text-on-primary-container rounded font-label text-label-md">All (12)</button>
+            <button type="button" class="px-gutter-sm py-1 hover:bg-surface-subtle text-on-surface-body rounded font-label text-label-md">Reserved</button>
+            <button type="button" class="px-gutter-sm py-1 hover:bg-surface-subtle text-on-surface-body rounded font-label text-label-md">On Site</button>
+            <button type="button" class="px-gutter-sm py-1 hover:bg-surface-subtle text-on-surface-body rounded font-label text-label-md">Returned</button>
+            <button type="button" class="px-gutter-sm py-1 hover:bg-surface-subtle text-on-surface-body rounded font-label text-label-md">Canceled</button>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-variant">
+                <tr>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-body">Res #</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-body">Asset &amp; Job</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-body">Status</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-body text-right">Total (EUR)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="bg-primary-container/40">
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-primary tabular-nums">RES-2048</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <p class="font-body text-body-md text-on-surface font-medium">EX-08 · Volvo EC140E</p>
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">04 Jan 07:00 – 09 Jan 17:00</p>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="px-gutter-sm py-0.5 bg-warning-container text-on-warning-container rounded-full font-label text-label-sm">Reserved</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface text-right tabular-nums">€2,300.00</td>
+                </tr>
+                <tr class="hover:bg-surface-base">
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-primary tabular-nums">RES-2041</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <p class="font-body text-body-md text-on-surface font-medium">EX-12 · CAT 320 Excavator</p>
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">18 Dec 07:00 – 24 Dec 18:00</p>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="px-gutter-sm py-0.5 bg-info-container text-on-info-container rounded-full font-label text-label-sm">On Site</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface text-right tabular-nums">€3,530.00</td>
+                </tr>
+                <tr class="hover:bg-surface-base">
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-primary tabular-nums">RES-2038</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <p class="font-body text-body-md text-on-surface font-medium">EX-12 · CAT 320 Excavator</p>
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">08 Dec – 16 Dec · INV-2026-0148</p>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="px-gutter-sm py-0.5 bg-success-container text-on-success-container rounded-full font-label text-label-sm">Returned</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface text-right tabular-nums">€4,640.00</td>
+                </tr>
+                <tr class="hover:bg-surface-base">
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface-muted tabular-nums">RES-2031</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <p class="font-body text-body-md text-on-surface-body">LD-03 · Wacker Neuson WL32</p>
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">01 Dec – 03 Dec</p>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="px-gutter-sm py-0.5 bg-danger-container text-on-danger-container rounded-full font-label text-label-sm">Canceled</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface-muted text-right tabular-nums">€0.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Right: Non-Editable Reservation Detail Panel (5 cols) -->
+        <aside class="lg:col-span-5 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md self-start">
+          <div class="flex items-start justify-between border-b border-outline-variant pb-gutter-sm">
+            <div>
+              <span class="font-label text-label-sm text-on-surface-muted">Reservation Detail</span>
+              <h2 class="font-headline text-headline-md text-on-surface tabular-nums">RES-2048</h2>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs bg-warning-container text-on-warning-container rounded-full font-label text-label-sm">Reserved</span>
+          </div>
+
+          <!-- Non-editable notice -->
+          <div class="p-gutter-sm bg-surface-subtle border border-outline-variant rounded flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-body mt-0.5" aria-hidden="true">lock</span>
+            <p class="font-body text-body-sm text-on-surface-body">
+              Reservations are immutable once approved. To extend or change dates, <strong>Create new request</strong>.
+            </p>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-gutter-sm text-body-sm">
+            <div>
+              <dt class="font-label text-label-md text-on-surface-muted">Asset</dt>
+              <dd class="text-on-surface font-medium mt-0.5">EX-08 · Volvo EC140E</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-md text-on-surface-muted">Customer (External)</dt>
+              <dd class="text-on-surface mt-0.5">Bauer &amp; Söhne Tiefbau</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-md text-on-surface-muted">Job Site</dt>
+              <dd class="text-on-surface mt-0.5">Darmstadt Logistics Park</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-md text-on-surface-muted">Window (Berlin)</dt>
+              <dd class="text-on-surface tabular-nums mt-0.5">04 Jan 07:00 – 09 Jan 17:00</dd>
+            </div>
+          </dl>
+
+          <div class="bg-surface-base border border-outline-variant rounded p-gutter-sm">
+            <p class="font-label text-label-md text-on-surface mb-1">Fixed Price Breakdown (EUR)</p>
+            <div class="flex justify-between font-body text-body-sm text-on-surface-body tabular-nums">
+              <span>5 × Daily (24h @ €460.00)</span>
+              <span>€2,300.00</span>
+            </div>
+            <div class="flex justify-between font-label text-label-lg text-on-surface border-t border-outline-variant mt-2 pt-2 tabular-nums">
+              <span>Fixed Total</span>
+              <span>€2,300.00</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <button type="button" class="w-full py-gutter-sm px-gutter-md bg-primary hover:bg-primary-hover text-on-primary rounded font-label text-label-lg">
+              Create New Request for Extension
+            </button>
+            <button type="button" class="w-full py-gutter-sm px-gutter-md bg-surface hover:bg-danger-container text-danger border border-outline-variant rounded font-label text-label-lg">
+              Cancel Reservation
+            </button>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
